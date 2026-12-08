@@ -2,16 +2,30 @@
 name: Sys.Ahmed Design System
 description: Expert, clean, modern backend portfolio
 colors:
-  primary: "oklch(0.754 0.139 232.7)"
-  primary-hover: "oklch(0.828 0.101 230.3)"
-  primary-text: "oklch(0.754 0.139 232.7)"
-  primary-wash: "oklch(0.200 0.042 245.0)"
-  bg: "oklch(0.125 0.022 266.0)"
-  surface: "oklch(0.170 0.030 265.0)"
-  surface-elevated: "oklch(0.205 0.032 263.0)"
-  surface-border: "oklch(0.245 0.030 260.0)"
-  ink: "oklch(0.984 0.003 247.9)"
-  muted: "oklch(0.711 0.035 256.8)"
+  primary: "oklch(0.696 0.149 162.5)"
+  primary-hover: "oklch(0.773 0.153 163.2)"
+  primary-text: "oklch(0.696 0.149 162.5)"
+  primary-ink: "oklch(0.141 0.004 285.8)"
+  primary-wash: "oklch(0.210 0.038 162.5)"
+  primary-wash-border: "oklch(0.274 0.005 286.0)"
+  bg: "oklch(0.141 0.004 285.8)"
+  surface: "oklch(0.179 0.006 285.8)"
+  surface-elevated: "oklch(0.215 0.006 285.8)"
+  surface-border: "oklch(0.274 0.005 286.0)"
+  ink: "oklch(0.985 0.000 89.9)"
+  muted: "oklch(0.712 0.013 286.1)"
+  light-bg: "oklch(0.960 0.008 98.9)"
+  light-surface: "oklch(0.982 0.005 95.1)"
+  light-surface-alt: "oklch(0.936 0.012 96.4)"
+  light-surface-border: "oklch(0.906 0.011 95.2)"
+  light-ink: "oklch(0.254 0.009 159.4)"
+  light-primary: "oklch(0.511 0.086 186.4)"
+  light-primary-hover: "oklch(0.436 0.073 185.7)"
+  light-primary-text: "oklch(0.511 0.086 186.4)"
+  light-primary-wash: "oklch(0.952 0.013 185.1)"
+  light-primary-wash-border: "oklch(0.865 0.032 181.7)"
+  light-body: "oklch(0.492 0.012 154.8)"
+  light-muted: "oklch(0.492 0.012 154.8)"
 typography:
   display:
     fontFamily: '"Archivo", sans-serif'
@@ -64,7 +78,7 @@ components:
 
 **Creative North Star: "The Cyber-Engineer"**
 
-This visual system evokes the precision, raw power, and absolute reliability of high-level backend engineering. It leans on a disciplined dark aesthetic—midnight slate surfaces, monospace telemetry, and technical sky-cyan accents—to demonstrate technical expertise without generic templates or cartoonish distraction. The layout is disciplined, treating the screen as a terminal interface composed of high-precision structural units.
+This visual system evokes the precision, raw power, and absolute reliability of high-level backend engineering. It leans on a disciplined Carbon & Emerald aesthetic (dark by default, with a high-contrast light mode toggle)—carbon-zinc surfaces, monospace telemetry, and 200 OK emerald accents—to demonstrate technical expertise without generic templates or cartoonish distraction. The layout is disciplined, treating the screen as a terminal interface composed of high-precision structural units.
 
 We explicitly reject cluttered layouts, generic Bootstrap/Tailwind aesthetics, and anything overly playful or un-structured.
 
@@ -75,18 +89,18 @@ We explicitly reject cluttered layouts, generic Bootstrap/Tailwind aesthetics, a
 
 ## 2. Colors
 
-The Midnight Slate & Cyan palette is an exercise in restraint and high contrast, grounded in deep slate-navy surfaces and crisp off-white ink, punctuated by a clean sky-cyan accent.
+The portfolio defaults to **Carbon & Emerald** dark mode (`#09090B` / `#111114` / `#10B981`) and pairs with a glare-free **Warm Paper & Forest** light mode (`#F3F2EC` / `#FAF9F5` / `#0F766E`).
 
 ### Primary
-- **Sky Cyan** (oklch(0.754 0.139 232.7) / `#38BDF8`): Used for primary CTAs (with `#04060F` dark ink), active highlights, dates, and typing prompt.
-- **Cyan Wash** (oklch(0.200 0.042 245.0)): Used as a subtle indicator background for technical badges.
+- **Accent** (oklch(0.696 0.149 162.5) / `#10B981` dark; oklch(0.511 0.086 186.4) / `#0F766E` light): Used for primary CTAs (`#09090B` ink in dark mode, `#FAF9F5` ink in light mode), structural markers, labels, dates, and typing prompt.
+- **Accent Soft / Wash** (oklch(0.210 0.038 162.5) dark; oklch(0.952 0.013 185.1) / `#E6F2F0` light): Used for technical tags and badges.
 
 ### Neutral
-- **Midnight Slate** (oklch(0.125 0.022 266.0) / `#04060F`): The base background.
-- **Deep Slate Card** (oklch(0.170 0.030 265.0) / `#090F1C`): Surface backgrounds for structural containers.
-- **Slate Border** (oklch(0.245 0.030 260.0) / `#18212F`): Borders mapping out the grid.
-- **Primary Ink** (oklch(0.984 0.003 247.9) / `#F8FAFC`): Primary text and sharp highlights.
-- **Muted Slate** (oklch(0.711 0.035 256.8) / `#94A3B8`): Secondary text, descriptions, and passive timestamps.
+- **Background** (oklch(0.141 0.004 285.8) / `#09090B` dark; oklch(0.960 0.008 98.9) / `#F3F2EC` light): The base background.
+- **Card / Surface** (oklch(0.179 0.006 285.8) / `#111114` dark; oklch(0.982 0.005 95.1) / `#FAF9F5` light): Surface backgrounds for structural containers.
+- **Border** (oklch(0.274 0.005 286.0) / `#27272A` dark; oklch(0.906 0.011 95.2) / `#E2E0D8` light): Borders mapping out the grid.
+- **Primary Ink** (oklch(0.985 0.000 89.9) / `#FAFAFA` dark; oklch(0.254 0.009 159.4) / `#1F2421` light): Primary text and headings.
+- **Muted / Body** (oklch(0.712 0.013 286.1) / `#A1A1AA` dark; oklch(0.492 0.012 154.8) / `#5C635E` light): Prose, secondary descriptions, and passive timestamps.
 
 **The One Voice Rule.** The primary accent is used on ≤10% of any given screen. Its rarity gives it clear visual authority.
 

@@ -4,7 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#04060F">
+  <meta name="theme-color" id="theme-color-meta" content="#09090B">
+  <script>
+    if (localStorage.getItem("portfolio-theme") === "light") {
+      document.documentElement.setAttribute("data-theme", "light");
+    }
+  </script>
   <meta name="description"
     content="Ahmed Arafa is a Backend Engineer specializing in Python (Django/DRF), C# (ASP.NET Core), RESTful APIs, real-time WebSockets, relational databases, JWT/RBAC security, and AI-integrated services.">
   <title>Ahmed Arafa | Backend Engineer</title>
@@ -21,19 +26,23 @@
     rel="stylesheet">
   <style>
     :root {
-      /* OKLCH Color Palette - Deep Midnight Slate & Cyan */
-      --bg: oklch(0.125 0.022 266.0);           /* #04060F Deep Midnight Obsidian */
-      --surface: oklch(0.170 0.030 265.0);      /* #090F1C Dark Card Surface */
-      --surface-elevated: oklch(0.205 0.032 263.0);
-      --surface-border: oklch(0.245 0.030 260.0); /* #18212F Slate Border */
-      --ink: oklch(0.984 0.003 247.9);          /* #F8FAFC Primary Text */
-      --primary: oklch(0.754 0.139 232.7);      /* #38BDF8 Sky Cyan Accent */
-      --primary-hover: oklch(0.828 0.101 230.3);/* #7DD3FC Lighter Cyan Hover */
-      --primary-text: oklch(0.754 0.139 232.7); /* #38BDF8 */
-      --primary-wash: oklch(0.200 0.042 245.0); /* #041828 Deep Cyan-Slate Wash */
-      --status-ok: oklch(0.72 0.15 160);
-      --status-ok-wash: oklch(0.18 0.04 165);
-      --muted: oklch(0.711 0.035 256.8);        /* #94A3B8 Muted Text */
+      /* OKLCH Color Palette - Carbon & Emerald (Dark Default) */
+      --bg: oklch(0.141 0.004 285.8);            /* #09090B Carbon Void */
+      --surface: oklch(0.179 0.006 285.8);       /* #111114 Carbon Card */
+      --surface-alt: oklch(0.141 0.004 285.8);   /* #09090B Code & Skill Pills */
+      --surface-elevated: oklch(0.215 0.006 285.8);
+      --surface-border: oklch(0.274 0.005 286.0);  /* #27272A Zinc Border */
+      --ink: oklch(0.985 0.000 89.9);            /* #FAFAFA Primary Text */
+      --body-text: oklch(0.712 0.013 286.1);     /* #A1A1AA Body Copy */
+      --primary: oklch(0.696 0.149 162.5);       /* #10B981 Emerald Accent */
+      --primary-hover: oklch(0.773 0.153 163.2); /* #34D399 Lighter Emerald Hover */
+      --primary-text: oklch(0.696 0.149 162.5);  /* #10B981 (7.43:1 on surface) */
+      --primary-ink: oklch(0.141 0.004 285.8);   /* #09090B Ink on #10B981 Fill */
+      --primary-wash: oklch(0.210 0.038 162.5);  /* Tinted emerald badge background */
+      --primary-wash-border: oklch(0.274 0.005 286.0);
+      --status-ok: oklch(0.696 0.149 162.5);
+      --status-ok-wash: oklch(0.210 0.038 162.5);
+      --muted: oklch(0.712 0.013 286.1);         /* #A1A1AA Muted Text */
 
       --font-sans: "Archivo", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
@@ -71,6 +80,25 @@
       --z-bg: -1;
       --z-sticky: 20;
       --z-skip: 50;
+    }
+
+    :root[data-theme="light"] {
+      --bg: oklch(0.960 0.008 98.9);             /* #F3F2EC Warm Paper */
+      --surface: oklch(0.982 0.005 95.1);        /* #FAF9F5 Soft Cream Card */
+      --surface-alt: oklch(0.936 0.012 96.4);    /* #ECEAE1 Warm Paper Chips/Pills */
+      --surface-elevated: oklch(0.936 0.012 96.4);
+      --surface-border: oklch(0.906 0.011 95.2); /* #E2E0D8 Warm Border */
+      --ink: oklch(0.254 0.009 159.4);           /* #1F2421 Soft Charcoal Text */
+      --body-text: oklch(0.492 0.012 154.8);     /* #5C635E Muted Forest-Grey */
+      --primary: oklch(0.511 0.086 186.4);       /* #0F766E Forest Teal Accent */
+      --primary-hover: oklch(0.436 0.073 185.7); /* #0D5E57 Deeper Forest Hover */
+      --primary-text: oklch(0.511 0.086 186.4);  /* #0F766E (5.20:1 on surface) */
+      --primary-ink: oklch(0.982 0.005 95.1);    /* #FAF9F5 Ink on #0F766E Button */
+      --primary-wash: oklch(0.952 0.013 185.1);  /* #E6F2F0 Accent Soft Tag Fill */
+      --primary-wash-border: oklch(0.865 0.032 181.7); /* #BDDAD4 Soft Teal Border */
+      --status-ok: oklch(0.511 0.086 186.4);
+      --status-ok-wash: oklch(0.952 0.013 185.1);
+      --muted: oklch(0.492 0.012 154.8);         /* #5C635E Muted Text (5.86:1) */
     }
 
     * {
@@ -124,7 +152,7 @@
 
     ::selection {
       background: var(--primary);
-      color: var(--bg);
+      color: var(--primary-ink);
     }
 
     /* Skip link */
@@ -135,7 +163,7 @@
       z-index: var(--z-skip);
       padding: var(--space-3) var(--space-4);
       background: var(--primary);
-      color: var(--bg);
+      color: var(--primary-ink);
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       font-weight: 700;
@@ -185,7 +213,7 @@
       font-family: var(--font-mono);
       font-size: 0.875em;
       padding: 0.1em 0.35em;
-      background: var(--bg);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-sm);
       color: var(--ink);
@@ -233,10 +261,18 @@
       color: var(--primary-text);
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .theme-toggle,
     .nav-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: var(--space-2);
       min-height: 44px;
       padding: 0 var(--space-3);
       border: 1px solid var(--surface-border);
@@ -244,13 +280,21 @@
       background: var(--surface);
       color: var(--ink);
       font-family: var(--font-mono);
-      font-size: var(--text-caption);
+      font-size: 0.8125rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition), color var(--transition);
     }
 
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover,
     .nav-toggle:hover {
       border-color: var(--primary);
     }
@@ -301,6 +345,15 @@
     }
 
     @media (min-width: 768px) {
+      .nav-actions {
+        gap: var(--space-6);
+      }
+
+      .theme-toggle {
+        min-height: 36px;
+        padding: 0 0.75rem;
+      }
+
       .nav-toggle {
         display: none;
       }
@@ -460,7 +513,7 @@
     .hero-bio {
       font-size: var(--text-lead);
       line-height: 1.65;
-      color: var(--muted);
+      color: var(--body-text);
       max-width: 58ch;
       margin-bottom: var(--space-8);
     }
@@ -504,14 +557,14 @@
     .button-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: var(--bg);
+      color: var(--primary-ink);
       font-weight: 700;
     }
 
     .button-primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
-      color: var(--bg);
+      color: var(--primary-ink);
     }
 
     .button-success {
@@ -628,7 +681,7 @@
       font-family: var(--font-mono);
       font-size: 0.8125rem;
       padding: 0.25rem 0.6rem;
-      background: var(--bg);
+      background: var(--surface-alt);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-sm);
       color: var(--ink);
@@ -683,7 +736,7 @@
     .project-list {
       margin: 0 0 var(--space-6) 0;
       padding-left: 1.25rem;
-      color: var(--muted);
+      color: var(--body-text);
     }
 
     .project-list-grid {
@@ -705,7 +758,7 @@
     .project-list-grid li {
       margin-bottom: 0.65rem;
       line-height: 1.6;
-      color: var(--muted);
+      color: var(--body-text);
     }
 
     .project-list-grid li {
@@ -731,7 +784,7 @@
       font-family: var(--font-mono);
       padding: 0.22rem 0.55rem;
       background: var(--primary-wash);
-      border: 1px solid var(--surface-border);
+      border: 1px solid var(--primary-wash-border);
       color: var(--ink);
       border-radius: var(--radius-sm);
     }
@@ -862,18 +915,27 @@
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#top"><span>Ahmed</span>.Arafa</a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        Menu
-      </button>
-      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
-        <ul class="nav-links">
-          <li><a class="nav-link" href="#about">About</a></li>
-          <li><a class="nav-link" href="#skills">Skills</a></li>
-          <li><a class="nav-link" href="#projects">Projects</a></li>
-          <li><a class="nav-link" href="#credentials">Credentials</a></li>
-          <li><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+      <div class="nav-actions">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#skills">Skills</a></li>
+            <li><a class="nav-link" href="#projects">Projects</a></li>
+            <li><a class="nav-link" href="#credentials">Credentials</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+          Menu
+        </button>
+      </div>
     </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
@@ -1181,6 +1243,53 @@
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const isMobile = window.innerWidth < 768;
 
+      // Theme toggle (Dark Carbon & Emerald default, persisted Light mode)
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      const themeIcon = document.getElementById("theme-icon");
+      const themeColorMeta = document.getElementById("theme-color-meta");
+      let onThemeChange = null;
+
+      const isLightTheme = () => rootEl.getAttribute("data-theme") === "light";
+
+      const syncThemeUI = () => {
+        const light = isLightTheme();
+        if (themeToggle) {
+          themeToggle.setAttribute("aria-pressed", String(light));
+          themeToggle.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+        }
+        if (themeLabel) {
+          themeLabel.textContent = light ? "Dark" : "Light";
+        }
+        if (themeIcon) {
+          themeIcon.innerHTML = light
+            ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>'
+            : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+        }
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", light ? "#F3F2EC" : "#09090B");
+        }
+        if (typeof onThemeChange === "function") {
+          onThemeChange(light);
+        }
+      };
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+          const nextLight = !isLightTheme();
+          if (nextLight) {
+            rootEl.setAttribute("data-theme", "light");
+            localStorage.setItem("portfolio-theme", "light");
+          } else {
+            rootEl.removeAttribute("data-theme");
+            localStorage.setItem("portfolio-theme", "dark");
+          }
+          syncThemeUI();
+        });
+      }
+      syncThemeUI();
+
       // Mobile nav drawer
       const navToggle = document.getElementById("nav-toggle");
       const navMenu = document.getElementById("nav-menu");
@@ -1342,10 +1451,10 @@
           particlesGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
 
           const pMaterial = new THREE.PointsMaterial({
-            color: 0x38bdf8,
+            color: isLightTheme() ? 0x0f766e : 0x10b981,
             size: 3.5,
             transparent: true,
-            opacity: 0.78,
+            opacity: isLightTheme() ? 0.65 : 0.78,
             sizeAttenuation: true
           });
           scene.add(new THREE.Points(particlesGeometry, pMaterial));
@@ -1358,10 +1467,17 @@
           linesGeometry.setDrawRange(0, 0);
 
           const linesMaterial = new THREE.LineBasicMaterial({
-            color: 0x162030,
+            color: isLightTheme() ? 0xcbc9bf : 0x27272a,
             transparent: true,
-            opacity: 0.55
+            opacity: isLightTheme() ? 0.65 : 0.55
           });
+
+          onThemeChange = (light) => {
+            pMaterial.color.setHex(light ? 0x0f766e : 0x10b981);
+            pMaterial.opacity = light ? 0.65 : 0.78;
+            linesMaterial.color.setHex(light ? 0xcbc9bf : 0x27272a);
+            linesMaterial.opacity = light ? 0.65 : 0.55;
+          };
           const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
           scene.add(linesMesh);
 
@@ -1484,9 +1600,10 @@
 
           function drawBg() {
             ctx.clearRect(0, 0, width, height);
+            const rgb = isLightTheme() ? "15, 118, 110" : "16, 185, 129";
 
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+            ctx.strokeStyle = `rgba(${rgb}, 0.06)`;
             ctx.lineWidth = 1;
             for (let x = 0; x <= width; x += squareSize) {
               ctx.moveTo(x, 0);
@@ -1508,8 +1625,8 @@
               const headX = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailX - headX) < 1) return;
               const grad = ctx.createLinearGradient(tailX, y, headX, y);
-              grad.addColorStop(0, "rgba(56, 189, 248, 0)");
-              grad.addColorStop(1, "rgba(56, 189, 248, 0.7)");
+              grad.addColorStop(0, `rgba(${rgb}, 0)`);
+              grad.addColorStop(1, `rgba(${rgb}, 0.7)`);
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(tailX, y);
@@ -1526,8 +1643,8 @@
               const headY = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailY - headY) < 1) return;
               const grad = ctx.createLinearGradient(x, tailY, x, headY);
-              grad.addColorStop(0, "rgba(56, 189, 248, 0)");
-              grad.addColorStop(1, "rgba(56, 189, 248, 0.7)");
+              grad.addColorStop(0, `rgba(${rgb}, 0)`);
+              grad.addColorStop(1, `rgba(${rgb}, 0.7)`);
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(x, tailY);

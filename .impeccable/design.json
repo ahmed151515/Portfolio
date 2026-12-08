@@ -4,7 +4,7 @@
   "title": "Design System: Sys.Ahmed",
   "extensions": {
     "colorMeta": {
-      "primary": { "role": "primary", "displayName": "Sky Cyan", "canonical": "oklch(0.754 0.139 232.7)", "tonalRamp": ["oklch(0.200 0.042 245.0)", "oklch(0.35 0.08 240)", "oklch(0.50 0.12 238)", "oklch(0.65 0.13 235)", "oklch(0.754 0.139 232.7)", "oklch(0.828 0.101 230.3)", "oklch(0.90 0.06 230)", "oklch(0.96 0.02 230)"] }
+      "primary": { "role": "primary", "displayName": "Emerald & Forest", "canonical": "oklch(0.696 0.149 162.5)", "tonalRamp": ["oklch(0.210 0.038 162.5)", "oklch(0.436 0.073 185.7)", "oklch(0.511 0.086 186.4)", "oklch(0.696 0.149 162.5)", "oklch(0.773 0.153 163.2)", "oklch(0.865 0.032 181.7)", "oklch(0.952 0.013 185.1)"] }
     },
     "typographyMeta": {
       "display": { "displayName": "Display", "purpose": "Primary section headers." }
@@ -24,7 +24,7 @@
       "refersTo": "button-primary",
       "description": "Used for main CTAs.",
       "html": "<button class=\"ds-btn-primary\">DOWNLOAD CV</button>",
-      "css": ".ds-btn-primary { background: oklch(0.754 0.139 232.7); color: oklch(0.125 0.022 266.0); border: 1px solid oklch(0.754 0.139 232.7); padding: 0.75rem 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: 0.2s ease-out; } .ds-btn-primary:hover { background: oklch(0.828 0.101 230.3); border-color: oklch(0.828 0.101 230.3); }"
+      "css": ".ds-btn-primary { background: oklch(0.696 0.149 162.5); color: oklch(0.141 0.004 285.8); border: 1px solid oklch(0.696 0.149 162.5); padding: 0.75rem 1.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: 0.2s ease-out; } .ds-btn-primary:hover { background: oklch(0.773 0.153 163.2); border-color: oklch(0.773 0.153 163.2); }"
     },
     {
       "name": "Default Button",
@@ -40,7 +40,7 @@
       "refersTo": "badge-tech",
       "description": "Used to denote tools and technologies.",
       "html": "<span class=\"ds-badge-tech\">ASP.NET Core</span>",
-      "css": ".ds-badge-tech { background: oklch(0.200 0.042 245.0); color: oklch(0.754 0.139 232.7); border: 1px solid oklch(0.245 0.030 260.0); padding: 0.15rem 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; border-radius: 2px; }"
+      "css": ".ds-badge-tech { background: oklch(0.210 0.038 162.5); color: oklch(0.696 0.149 162.5); border: 1px solid oklch(0.274 0.005 286.0); padding: 0.15rem 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; border-radius: 2px; }"
     }
   ],
   "narrative": {
