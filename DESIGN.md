@@ -2,14 +2,16 @@
 name: Sys.Ahmed Design System
 description: Expert, clean, modern backend portfolio
 colors:
-  primary: "oklch(0.65 0.25 25)"
-  primary-hover: "oklch(0.75 0.25 25)"
-  primary-wash: "oklch(0.15 0.05 25)"
-  bg: "oklch(0.05 0 0)"
-  surface: "oklch(0.12 0 0)"
-  surface-border: "oklch(0.25 0 0)"
-  ink: "oklch(0.98 0 0)"
-  muted: "oklch(0.60 0 0)"
+  primary: "oklch(0.754 0.139 232.7)"
+  primary-hover: "oklch(0.828 0.101 230.3)"
+  primary-text: "oklch(0.754 0.139 232.7)"
+  primary-wash: "oklch(0.200 0.042 245.0)"
+  bg: "oklch(0.125 0.022 266.0)"
+  surface: "oklch(0.170 0.030 265.0)"
+  surface-elevated: "oklch(0.205 0.032 263.0)"
+  surface-border: "oklch(0.245 0.030 260.0)"
+  ink: "oklch(0.984 0.003 247.9)"
+  muted: "oklch(0.711 0.035 256.8)"
 typography:
   display:
     fontFamily: '"Archivo", sans-serif'
@@ -62,7 +64,7 @@ components:
 
 **Creative North Star: "The Cyber-Engineer"**
 
-This visual system evokes the precision, raw power, and absolute reliability of high-level backend engineering. It leans on a cyber-brutalist aesthetic—stark voids, monospace typography, and warning-red accents—to demonstrate technical expertise without generic templates or cartoonish distraction. The layout is disciplined, treating the screen as a terminal interface composed of high-precision structural units.
+This visual system evokes the precision, raw power, and absolute reliability of high-level backend engineering. It leans on a disciplined dark aesthetic—midnight slate surfaces, monospace telemetry, and technical sky-cyan accents—to demonstrate technical expertise without generic templates or cartoonish distraction. The layout is disciplined, treating the screen as a terminal interface composed of high-precision structural units.
 
 We explicitly reject cluttered layouts, generic Bootstrap/Tailwind aesthetics, and anything overly playful or un-structured.
 
@@ -73,20 +75,20 @@ We explicitly reject cluttered layouts, generic Bootstrap/Tailwind aesthetics, a
 
 ## 2. Colors
 
-The Cyber-Brutalist palette is an exercise in restraint and high contrast, grounded in void-black and stark white, punctuated by a single intense accent.
+The Midnight Slate & Cyan palette is an exercise in restraint and high contrast, grounded in deep slate-navy surfaces and crisp off-white ink, punctuated by a clean sky-cyan accent.
 
 ### Primary
-- **Cyber Warning Red** (oklch(0.65 0.25 25)): Used strictly for high-priority actions, terminal-like typing accents, and hover states. 
-- **Cyber Warning Wash** (oklch(0.15 0.05 25)): Used as a subtle indicator background for technical badges.
+- **Sky Cyan** (oklch(0.754 0.139 232.7) / `#38BDF8`): Used for primary CTAs (with `#04060F` dark ink), active highlights, dates, and typing prompt.
+- **Cyan Wash** (oklch(0.200 0.042 245.0)): Used as a subtle indicator background for technical badges.
 
 ### Neutral
-- **Pure Void** (oklch(0.05 0 0)): The base background. Absolute depth.
-- **Deep Panel** (oklch(0.12 0 0)): Surface backgrounds for structural containers.
-- **Stark Border** (oklch(0.25 0 0)): Borders mapping out the grid.
-- **Stark Ink** (oklch(0.98 0 0)): Primary text and sharp highlights.
-- **Muted Data** (oklch(0.60 0 0)): Secondary text, descriptions, and passive timestamps.
+- **Midnight Slate** (oklch(0.125 0.022 266.0) / `#04060F`): The base background.
+- **Deep Slate Card** (oklch(0.170 0.030 265.0) / `#090F1C`): Surface backgrounds for structural containers.
+- **Slate Border** (oklch(0.245 0.030 260.0) / `#18212F`): Borders mapping out the grid.
+- **Primary Ink** (oklch(0.984 0.003 247.9) / `#F8FAFC`): Primary text and sharp highlights.
+- **Muted Slate** (oklch(0.711 0.035 256.8) / `#94A3B8`): Secondary text, descriptions, and passive timestamps.
 
-**The One Voice Rule.** The primary accent is used on ≤10% of any given screen. Its rarity is what gives it warning-level power.
+**The One Voice Rule.** The primary accent is used on ≤10% of any given screen. Its rarity gives it clear visual authority.
 
 ## 3. Typography
 

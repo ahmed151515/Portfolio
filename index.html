@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0d0d0d">
+  <meta name="theme-color" content="#04060F">
   <meta name="description"
     content="Ahmed Arafa is a Backend Engineer specializing in Python (Django/DRF), C# (ASP.NET Core), RESTful APIs, real-time WebSockets, relational databases, JWT/RBAC security, and AI-integrated services.">
   <title>Ahmed Arafa | Backend Engineer</title>
@@ -21,18 +21,19 @@
     rel="stylesheet">
   <style>
     :root {
-      /* OKLCH Color Palette - Cyber-Engineer */
-      --bg: oklch(0.05 0 0);                 /* Pure void black */
-      --surface: oklch(0.12 0 0);            /* Deep black panel */
-      --surface-elevated: oklch(0.15 0 0);   /* Interactive surface shift */
-      --surface-border: oklch(0.25 0 0);     /* Stark grey borders */
-      --ink: oklch(0.98 0 0);                /* Stark white */
-      --primary: oklch(0.65 0.25 25);        /* Cyber Warning Red */
-      --primary-hover: oklch(0.75 0.25 25);
-      --primary-wash: oklch(0.15 0.05 25);   /* Subtle crimson tint */
-      --status-ok: oklch(0.72 0.17 150);     /* Operational green */
-      --status-ok-wash: oklch(0.16 0.04 150);
-      --muted: oklch(0.70 0 0);              /* High-contrast neutral grey (>= 5.5:1 on surface) */
+      /* OKLCH Color Palette - Deep Midnight Slate & Cyan */
+      --bg: oklch(0.125 0.022 266.0);           /* #04060F Deep Midnight Obsidian */
+      --surface: oklch(0.170 0.030 265.0);      /* #090F1C Dark Card Surface */
+      --surface-elevated: oklch(0.205 0.032 263.0);
+      --surface-border: oklch(0.245 0.030 260.0); /* #18212F Slate Border */
+      --ink: oklch(0.984 0.003 247.9);          /* #F8FAFC Primary Text */
+      --primary: oklch(0.754 0.139 232.7);      /* #38BDF8 Sky Cyan Accent */
+      --primary-hover: oklch(0.828 0.101 230.3);/* #7DD3FC Lighter Cyan Hover */
+      --primary-text: oklch(0.754 0.139 232.7); /* #38BDF8 */
+      --primary-wash: oklch(0.200 0.042 245.0); /* #041828 Deep Cyan-Slate Wash */
+      --status-ok: oklch(0.72 0.15 160);
+      --status-ok-wash: oklch(0.18 0.04 165);
+      --muted: oklch(0.711 0.035 256.8);        /* #94A3B8 Muted Text */
 
       --font-sans: "Archivo", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
@@ -123,7 +124,7 @@
 
     ::selection {
       background: var(--primary);
-      color: var(--ink);
+      color: var(--bg);
     }
 
     /* Skip link */
@@ -134,7 +135,7 @@
       z-index: var(--z-skip);
       padding: var(--space-3) var(--space-4);
       background: var(--primary);
-      color: var(--ink);
+      color: var(--bg);
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       font-weight: 700;
@@ -229,7 +230,7 @@
     }
 
     .brand span {
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     .nav-toggle {
@@ -296,7 +297,7 @@
     }
 
     .nav-link.active {
-      color: var(--primary);
+      color: var(--primary-text);
     }
 
     @media (min-width: 768px) {
@@ -444,7 +445,7 @@
     .hero-tagline {
       font-family: var(--font-mono);
       font-size: clamp(1rem, 1.8vw, 1.2rem);
-      color: var(--primary);
+      color: var(--primary-text);
       margin-bottom: var(--space-6);
       min-height: 1.6em;
     }
@@ -503,14 +504,14 @@
     .button-primary {
       background: var(--primary);
       border-color: var(--primary);
-      color: var(--ink);
+      color: var(--bg);
       font-weight: 700;
     }
 
     .button-primary:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
-      color: var(--ink);
+      color: var(--bg);
     }
 
     .button-success {
@@ -612,7 +613,7 @@
       font-weight: 700;
       font-size: var(--text-caption);
       letter-spacing: 0.06em;
-      color: var(--primary);
+      color: var(--primary-text);
       margin-bottom: var(--space-3);
       text-transform: uppercase;
     }
@@ -667,7 +668,7 @@
     .project-date {
       font-family: var(--font-mono);
       font-size: var(--text-caption);
-      color: var(--primary);
+      color: var(--primary-text);
       font-weight: 700;
     }
 
@@ -1341,7 +1342,7 @@
           particlesGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
 
           const pMaterial = new THREE.PointsMaterial({
-            color: 0xff1e42,
+            color: 0x38bdf8,
             size: 3.5,
             transparent: true,
             opacity: 0.78,
@@ -1357,9 +1358,9 @@
           linesGeometry.setDrawRange(0, 0);
 
           const linesMaterial = new THREE.LineBasicMaterial({
-            color: 0x383838,
+            color: 0x162030,
             transparent: true,
-            opacity: 0.45
+            opacity: 0.55
           });
           const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
           scene.add(linesMesh);
@@ -1485,7 +1486,7 @@
             ctx.clearRect(0, 0, width, height);
 
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(255, 30, 66, 0.05)";
+            ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
             ctx.lineWidth = 1;
             for (let x = 0; x <= width; x += squareSize) {
               ctx.moveTo(x, 0);
@@ -1507,8 +1508,8 @@
               const headX = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailX - headX) < 1) return;
               const grad = ctx.createLinearGradient(tailX, y, headX, y);
-              grad.addColorStop(0, "rgba(255, 30, 66, 0)");
-              grad.addColorStop(1, "rgba(255, 30, 66, 0.7)");
+              grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+              grad.addColorStop(1, "rgba(56, 189, 248, 0.7)");
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(tailX, y);
@@ -1525,8 +1526,8 @@
               const headY = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailY - headY) < 1) return;
               const grad = ctx.createLinearGradient(x, tailY, x, headY);
-              grad.addColorStop(0, "rgba(255, 30, 66, 0)");
-              grad.addColorStop(1, "rgba(255, 30, 66, 0.7)");
+              grad.addColorStop(0, "rgba(56, 189, 248, 0)");
+              grad.addColorStop(1, "rgba(56, 189, 248, 0.7)");
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(x, tailY);
@@ -1559,8 +1560,7 @@
         "Building Django & ASP.NET Core APIs.",
         "Shipping real-time WebSocket workflows.",
         "Integrating RAG & Gemini AI pipelines.",
-        "Designing JWT & RBAC security layers.",
-        "Verifying systems with 607 pytest tests."
+        "Designing JWT & RBAC security layers."
       ];
       let phraseIndex = 0;
       let charIndex = 0;
