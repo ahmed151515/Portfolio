@@ -4,13 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d0d">
   <meta name="description"
-    content="Ahmed Arafa is a Junior Backend Engineer specializing in C#, ASP.NET Core, REST APIs, relational database workflows, authentication, and background processing.">
+    content="Ahmed Arafa is a Backend Engineer specializing in Python (Django/DRF), C# (ASP.NET Core), RESTful APIs, real-time WebSockets, relational databases, JWT/RBAC security, and AI-integrated services.">
   <title>Ahmed Arafa | Backend Engineer</title>
+  <link rel="canonical" href="https://ahmedarafa.pages.dev/">
   <meta property="og:title" content="Ahmed Arafa | Backend Engineer">
   <meta property="og:description"
-    content="Junior Backend Engineer specializing in C#, ASP.NET Core, relational database workflows, and scalable REST APIs.">
-  <meta property="og:url" content="https://ahmed151515.github.io/Portfolio/">
+    content="Backend Engineer building RESTful APIs, real-time WebSockets, JWT/RBAC auth, and AI-integrated services in Python (Django/DRF) and C# (ASP.NET Core).">
+  <meta property="og:url" content="https://ahmedarafa.pages.dev/">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,28 +21,31 @@
     rel="stylesheet">
   <style>
     :root {
-      /* OKLCH Color Palette - Cyber-Brutalism */
+      /* OKLCH Color Palette - Cyber-Engineer */
       --bg: oklch(0.05 0 0);                 /* Pure void black */
       --surface: oklch(0.12 0 0);            /* Deep black panel */
+      --surface-elevated: oklch(0.15 0 0);   /* Interactive surface shift */
       --surface-border: oklch(0.25 0 0);     /* Stark grey borders */
-      --ink: oklch(0.98 0 0);                /* Pure stark white */
-      --primary: oklch(0.65 0.25 25);        /* Warning Red */
+      --ink: oklch(0.98 0 0);                /* Stark white */
+      --primary: oklch(0.65 0.25 25);        /* Cyber Warning Red */
       --primary-hover: oklch(0.75 0.25 25);
-      --primary-wash: oklch(0.15 0.05 25);   /* Red tint for backgrounds */
-      --accent: oklch(0.98 0 0);             /* Pure white accent */
-      --muted: oklch(0.60 0 0);              /* Neutral mid-grey */
+      --primary-wash: oklch(0.15 0.05 25);   /* Subtle crimson tint */
+      --status-ok: oklch(0.72 0.17 150);     /* Operational green */
+      --status-ok-wash: oklch(0.16 0.04 150);
+      --muted: oklch(0.70 0 0);              /* High-contrast neutral grey (>= 5.5:1 on surface) */
 
       --font-sans: "Archivo", sans-serif;
       --font-mono: "JetBrains Mono", monospace;
-      
+
       /* Typography System */
       --text-caption: 0.875rem;
       --text-body: 1rem;
-      --text-lead: 1.25rem;
-      --text-heading: clamp(1.4rem, 2.5vw, 1.85rem);
-      --text-display: clamp(2rem, 4vw, 3.25rem);
-      --text-hero: clamp(2.75rem, 7vw, 5.5rem);
-      
+      --text-lead: 1.1875rem;
+      --text-heading: clamp(1.375rem, 2.5vw, 1.75rem);
+      --text-display: clamp(1.625rem, 4vw, 3rem);
+      --text-hero: clamp(2.5rem, 7vw, 5.25rem);
+
+      /* Spacing Scale */
       --space-1: 0.25rem;
       --space-2: 0.5rem;
       --space-3: 0.75rem;
@@ -51,14 +56,20 @@
       --space-10: 2.5rem;
       --space-12: 3rem;
       --space-16: 4rem;
-      
+
       --radius-sm: 2px;
       --radius-md: 4px;
       --radius-full: 9999px;
 
-      --transition: 0.2s ease-out;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition: 0.2s var(--ease-out-expo);
       --nav-height: 4rem;
-      --container: 1040px;
+      --container: 1080px;
+
+      /* Z-index scale */
+      --z-bg: -1;
+      --z-sticky: 20;
+      --z-skip: 50;
     }
 
     * {
@@ -79,18 +90,30 @@
       color: var(--ink);
       background: var(--bg);
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     p {
       max-width: 65ch;
       margin-top: 0;
       margin-bottom: 1em;
+      text-wrap: pretty;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
 
     a {
       color: inherit;
       text-decoration: none;
       transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
     }
 
     img {
@@ -101,6 +124,25 @@
     ::selection {
       background: var(--primary);
       color: var(--ink);
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: var(--space-4);
+      z-index: var(--z-skip);
+      padding: var(--space-3) var(--space-4);
+      background: var(--primary);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-caption);
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
     }
 
     .container {
@@ -114,21 +156,19 @@
       font-weight: 700;
       letter-spacing: -0.02em;
       text-wrap: balance;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     h1, .hero-title {
-      font-size: 3.75rem;
       font-size: var(--text-hero);
+      letter-spacing: -0.015em;
     }
 
     h2, .section-title {
-      font-size: 2.5rem;
       font-size: var(--text-display);
     }
 
     h3, .project-title {
-      font-size: 1.5rem;
       font-size: var(--text-heading);
     }
 
@@ -140,13 +180,35 @@
       color: var(--muted);
     }
 
-    /* Layout & Structure */
+    code.inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      padding: 0.1em 0.35em;
+      background: var(--bg);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+    }
+
+    /* Header & Navigation */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: var(--z-sticky);
       background: var(--bg);
       border-bottom: 1px solid var(--surface-border);
+    }
+
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
     }
 
     .nav {
@@ -154,6 +216,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: var(--space-4);
     }
 
     .brand {
@@ -161,32 +224,123 @@
       font-size: var(--text-caption);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
     }
-    
+
     .brand span {
       color: var(--primary);
     }
 
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 var(--space-3);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: var(--text-caption);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--surface-border);
+      padding: var(--space-4) 0;
+    }
+
+    .nav-menu.is-open {
+      display: block;
+    }
+
     .nav-links {
       display: flex;
-      gap: var(--space-6);
+      flex-direction: column;
+      gap: var(--space-2);
       list-style: none;
       margin: 0;
-      padding: 0;
+      padding: 0 var(--space-4);
       font-family: var(--font-sans);
       font-size: var(--text-caption);
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .nav-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: var(--muted);
     }
 
-    .nav-link:hover, .nav-link.active {
+    .nav-link:hover,
+    .nav-link.active {
       color: var(--ink);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        display: block;
+        position: static;
+        background: transparent;
+        border-bottom: none;
+        padding: 0;
+      }
+
+      .nav-links {
+        flex-direction: row;
+        gap: var(--space-6);
+        padding: 0;
+      }
+
+      .nav-link {
+        min-height: auto;
+        padding: var(--space-2) 0;
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: var(--primary);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform var(--transition);
+      }
+
+      .nav-link.active::after,
+      .nav-link:hover::after {
+        transform: scaleX(1);
+      }
     }
 
     /* Sections */
@@ -195,41 +349,54 @@
       scroll-margin-top: var(--nav-height);
     }
 
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: var(--text-caption);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: var(--space-4);
+    .section-header {
       display: flex;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-6);
+      margin-bottom: var(--space-10);
     }
 
-    .section-label::after {
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      max-width: 100%;
+    }
+
+    .section-title::before {
       content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .section-rule {
       height: 1px;
       flex: 1;
       background: var(--surface-border);
     }
 
-    .section-title {
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      line-height: 1.05;
-      margin-bottom: var(--space-10);
-    }
-
-    /* Panels - Clean Brutalist Box */
+    /* Panels - Clean Brutalist Box (Void Rule: flat Z-axis, zero shadows) */
     .panel {
       background: var(--surface);
       border: 1px solid var(--surface-border);
       border-radius: var(--radius-sm);
-      padding: var(--space-8);
+      padding: var(--space-6);
       position: relative;
+      display: flex;
+      flex-direction: column;
       transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    @media (min-width: 768px) {
+      .panel {
+        padding: var(--space-8);
+      }
     }
 
     .panel:hover {
@@ -248,30 +415,40 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-10);
+      align-items: center;
     }
 
     @media (min-width: 768px) {
       .hero-layout {
-        grid-template-columns: 1.25fr 0.75fr;
-        align-items: center;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: var(--space-12);
       }
     }
 
-    .hero-title {
-      line-height: 0.95;
+    .hero-role {
+      font-family: var(--font-mono);
+      font-size: var(--text-caption);
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero-title {
+      line-height: 0.96;
+      text-transform: uppercase;
       margin-bottom: var(--space-4);
     }
 
     .hero-tagline {
       font-family: var(--font-mono);
-      font-size: var(--text-lead);
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
       color: var(--primary);
       margin-bottom: var(--space-6);
-      min-height: 1.5em;
+      min-height: 1.6em;
     }
-    
+
     .typing-line::after {
       content: "█";
       animation: blink 1s step-end infinite;
@@ -281,33 +458,16 @@
 
     .hero-bio {
       font-size: var(--text-lead);
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--muted);
       max-width: 58ch;
       margin-bottom: var(--space-8);
     }
 
-    /* Buttons & Badges */
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
-      margin-bottom: var(--space-8);
-    }
-
-    .badge {
-      font-family: var(--font-mono);
-      font-size: var(--text-caption);
-      padding: 0.25rem 0.75rem;
-      border: 1px solid var(--surface-border);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: var(--radius-sm);
-    }
-
+    /* Buttons */
     .cta-row {
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
       flex-wrap: wrap;
     }
 
@@ -315,7 +475,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 1.5rem;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: 0.75rem 1.35rem;
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       letter-spacing: 0.06em;
@@ -334,6 +496,10 @@
       color: var(--ink);
     }
 
+    .button:active {
+      transform: translateY(1px);
+    }
+
     .button-primary {
       background: var(--primary);
       border-color: var(--primary);
@@ -347,28 +513,67 @@
       color: var(--ink);
     }
 
-    /* Hero Portrait */
+    .button-success {
+      border-color: var(--status-ok);
+      color: var(--status-ok);
+      background: var(--status-ok-wash);
+    }
+
+    /* Hero Portrait Frame */
+    .hero-portrait-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
     .hero-portrait {
       position: relative;
       width: 100%;
-      max-width: 380px;
+      max-width: 360px;
       aspect-ratio: 1;
       border: 1px solid var(--surface-border);
-      padding: 0.5rem;
+      padding: var(--space-2);
       background: var(--surface);
-      margin: 0 auto;
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition);
+    }
+
+    .hero-portrait:hover {
+      border-color: var(--primary);
     }
 
     .hero-photo {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(1.2);
-      transition: filter var(--transition);
+      filter: grayscale(100%) contrast(1.18);
+      transition: filter 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo);
     }
 
     .hero-portrait:hover .hero-photo {
-      filter: grayscale(0%) contrast(1.1);
+      filter: grayscale(0%) contrast(1.06);
+    }
+
+    .hero-portrait-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px solid var(--surface-border);
+      font-family: var(--font-mono);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-portrait.is-fallback .hero-photo {
+      display: none;
+    }
+
+    .hero-portrait.is-fallback .hero-portrait-fallback {
+      display: flex;
     }
 
     /* Grids */
@@ -382,12 +587,58 @@
       .grid-2 {
         grid-template-columns: 1fr 1fr;
       }
+
       .grid-about {
-        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: start;
       }
     }
 
-    /* Project Cards */
+    /* Skills Matrix */
+    .skill-category {
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-5);
+      border-bottom: 1px solid var(--surface-border);
+    }
+
+    .skill-category:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .skill-label {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: var(--text-caption);
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: var(--space-3);
+      text-transform: uppercase;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      padding: 0.25rem 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .skill-pill:hover {
+      border-color: var(--primary);
+    }
+
+    /* Projects */
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -398,6 +649,7 @@
       .projects-grid {
         grid-template-columns: 1fr 1fr;
       }
+
       .project-featured {
         grid-column: 1 / -1;
       }
@@ -408,7 +660,7 @@
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
-      gap: var(--space-2);
+      gap: var(--space-3);
       margin-bottom: var(--space-2);
     }
 
@@ -416,15 +668,15 @@
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       color: var(--primary);
+      font-weight: 700;
     }
 
     .project-subtitle {
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       color: var(--muted);
-      margin-bottom: var(--space-4);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      margin-bottom: var(--space-5);
+      line-height: 1.5;
     }
 
     .project-list {
@@ -433,12 +685,34 @@
       color: var(--muted);
     }
 
-    .project-list li {
-      margin-bottom: 0.65rem;
-      line-height: 1.55;
+    .project-list-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4) var(--space-8);
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 var(--space-6) 0;
     }
 
-    .project-list strong {
+    @media (min-width: 768px) {
+      .project-list-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .project-list li,
+    .project-list-grid li {
+      margin-bottom: 0.65rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .project-list-grid li {
+      margin-bottom: 0;
+    }
+
+    .project-list strong,
+    .project-list-grid strong {
       color: var(--ink);
     }
 
@@ -452,9 +726,9 @@
     }
 
     .tech-badge {
-      font-size: var(--text-caption);
+      font-size: 0.8125rem;
       font-family: var(--font-mono);
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.55rem;
       background: var(--primary-wash);
       border: 1px solid var(--surface-border);
       color: var(--ink);
@@ -464,40 +738,30 @@
     .project-actions {
       margin-top: var(--space-6);
       display: flex;
-      gap: var(--space-4);
+      gap: var(--space-3);
       flex-wrap: wrap;
     }
 
-    /* Skills Matrix */
-    .skill-category {
-      margin-bottom: var(--space-6);
-      padding-bottom: var(--space-5);
+    /* Credentials */
+    .credential-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: var(--space-1);
+    }
+
+    .credential-row {
+      padding: var(--space-4) 0;
       border-bottom: 1px solid var(--surface-border);
     }
-    
-    .skill-category:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
+
+    .credential-row:first-child {
+      padding-top: 0;
+    }
+
+    .credential-row:last-of-type {
       border-bottom: none;
-    }
-
-    .skill-label {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: var(--text-caption);
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: var(--space-2);
-      text-transform: uppercase;
-    }
-
-    .skill-content {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .skill-content strong {
-      color: var(--ink);
+      padding-bottom: 0;
     }
 
     /* Footer */
@@ -507,6 +771,26 @@
       font-family: var(--font-mono);
       font-size: var(--text-caption);
       color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Animations */
@@ -522,9 +806,15 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      z-index: -1;
+      z-index: var(--z-bg);
       pointer-events: none;
-      transition: opacity 0.6s ease-out;
+      transition: opacity 0.4s ease-out;
+    }
+
+    @media (max-width: 767px) {
+      #bg-canvas {
+        display: none;
+      }
     }
 
     /* Lenis Smooth Scroll */
@@ -543,16 +833,38 @@
     .lenis.lenis-scrolling iframe {
       pointer-events: none;
     }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .typing-line::after {
+        animation: none;
+      }
+      #bg-canvas {
+        display: none;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#top"><span>Ahmed</span>.Arafa</a>
-      <nav aria-label="Main Navigation">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        Menu
+      </button>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
         <ul class="nav-links">
           <li><a class="nav-link" href="#about">About</a></li>
           <li><a class="nav-link" href="#skills">Skills</a></li>
@@ -562,79 +874,105 @@
         </ul>
       </nav>
     </div>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- HERO -->
-    <section class="hero reveal is-visible" id="top">
+    <section class="hero" id="top">
       <div class="container hero-layout">
         <div class="hero-copy">
+          <div class="hero-role">Backend Engineer · Python &amp; C#</div>
           <h1 class="hero-title">Ahmed Arafa</h1>
-          <p class="hero-tagline"><span class="typing-line" id="typing-text"></span></p>
+          <p class="hero-tagline"><span aria-hidden="true">&gt; </span><span class="typing-line" id="typing-text">Building Django &amp; ASP.NET Core APIs.</span></p>
           <p class="hero-bio">
-            Junior Backend Engineer with a Computer Science background and hands-on experience building REST APIs, relational database workflows, authentication, and background processing in C# and ASP.NET Core. Comfortable with layered architecture and SOLID principles, and looking to grow into a production backend engineering role.
+            Backend Engineer with a Computer Science degree building RESTful APIs, real-time WebSockets, JWT/RBAC security, and AI-integrated services in Python (Django/DRF) and C# (ASP.NET Core).
           </p>
-          <div class="badge-row">
-            <span class="badge">Cairo, EG</span>
-            <span class="badge">Backend Engineer</span>
-          </div>
           <div class="cta-row">
-            <a class="button button-primary" href="https://drive.google.com/file/d/1q27BVYObnpJeg8gj238diaIrrPWbIl3h/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
+            <a class="button button-primary" href="https://drive.google.com/file/d/1uLyjK5xN3PhSVgB36IC-3InQ2wvy3nf3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
             <a class="button" href="#contact">Let's Talk</a>
           </div>
         </div>
         <div class="hero-portrait-wrap">
-          <div class="hero-portrait">
-            <img class="hero-photo" src="https://drive.google.com/thumbnail?id=1EdYQlYGK5c7_9cl8nFvi3TRzDrGcrz6Z&sz=w1000" alt="Ahmed Arafa" width="380" height="380">
+          <div class="hero-portrait" id="hero-portrait">
+            <img class="hero-photo" id="hero-photo" src="https://drive.google.com/thumbnail?id=1EdYQlYGK5c7_9cl8nFvi3TRzDrGcrz6Z&sz=w1000" alt="Portrait of Ahmed Arafa, Backend Engineer" width="360" height="360">
+            <div class="hero-portrait-fallback" aria-hidden="true">AA</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ABOUT & SKILLS -->
-    <section class="section reveal" id="about">
+    <section class="section" id="about">
       <div class="container">
-        <div class="section-label">TECHNICAL PROFILE</div>
-        <h2 class="section-title">About Me</h2>
+        <div class="section-header">
+          <h2 class="section-title">About &amp; Stack</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
         <div class="grid-2 grid-about">
           <div class="panel">
             <p>
-              Backend Engineer with a Computer Science background, focused on building clean, maintainable, and scalable backend systems. I specialize in designing REST APIs, working with relational databases, and applying layered architecture using C#, ASP.NET Core, and Python.
+              Hey — I'm Ahmed. I spend most of my time on the server side of web applications, figuring out how to structure databases, wire up APIs, handle authentication cleanly, and keep background tasks from falling over.
             </p>
             <p>
-              I enjoy solving real engineering problems — from authentication and background jobs to performance optimization and clean code practices based on SOLID principles. Through projects like Easy Copy and a full social media platform, I’ve gained hands-on experience in system design, database modeling, and deploying functional backend services.
+              I started with Computer Science fundamentals and the ALX Software Engineering program, and since then I've built everything from a multi-user university platform with real-time chat and AI grading to a live cloud file-transfer app and Python automation tools.
             </p>
             <p>
-              I’m currently seeking a Junior Backend Engineer role where I can contribute to production systems, grow with a strong engineering team, and keep improving my craft.
+              Right now, I'm focused on backend systems in Python and C#, always looking for hard problems and good engineering teams to grow with.
             </p>
           </div>
 
           <div class="panel" id="skills">
-            <h3 style="font-size: 1.5rem; margin-bottom: 1.25rem; color: var(--ink);">Technical Skills</h3>
-            
+            <h3 style="font-size: 1.35rem; color: var(--ink); margin-bottom: var(--space-5);">Technical Skills</h3>
+
             <div class="skill-category">
               <div class="skill-label">Languages</div>
-              <div class="skill-content"><strong>C#</strong>, <strong>Python</strong>, <strong>SQL</strong></div>
-            </div>
-
-            <div class="skill-category">
-              <div class="skill-label">Tools &amp; Frameworks</div>
-              <div class="skill-content">
-                <strong>ASP.NET Core</strong>, EF Core, PostgreSQL, SQL Server, LINQ, Docker, Git, GitHub, Supabase, Supabase Storage, Postman
+              <div class="skill-pills">
+                <span class="skill-pill">C#</span>
+                <span class="skill-pill">Python</span>
+                <span class="skill-pill">SQL</span>
+                <span class="skill-pill">JavaScript</span>
+                <span class="skill-pill">TypeScript</span>
               </div>
             </div>
 
             <div class="skill-category">
-              <div class="skill-label">Architecture &amp; Concepts</div>
-              <div class="skill-content">
-                REST API Design, Authentication &amp; Authorization, Background Jobs, Object-Oriented Programming, SOLID Principles, Layered Architecture, Repository Pattern, Unit of Work, Database Design &amp; Management, Asynchronous Programming, Server-Side Pagination, SDLC
+              <div class="skill-label">Backend &amp; Frameworks</div>
+              <div class="skill-pills">
+                <span class="skill-pill">Django</span>
+                <span class="skill-pill">DRF</span>
+                <span class="skill-pill">Django Channels</span>
+                <span class="skill-pill">ASP.NET Core</span>
+                <span class="skill-pill">ASP.NET Core MVC</span>
+                <span class="skill-pill">.NET</span>
+                <span class="skill-pill">EF Core</span>
+                <span class="skill-pill">LINQ</span>
               </div>
             </div>
 
             <div class="skill-category">
-              <div class="skill-label">Additional Technologies</div>
-              <div class="skill-content">
-                TypeScript, Django, Vue 3, Deno, Vite
+              <div class="skill-label">Databases &amp; Cloud</div>
+              <div class="skill-pills">
+                <span class="skill-pill">PostgreSQL</span>
+                <span class="skill-pill">SQL Server</span>
+                <span class="skill-pill">Redis</span>
+                <span class="skill-pill">Supabase</span>
+              </div>
+            </div>
+
+            <div class="skill-category">
+              <div class="skill-label">Tools &amp; Engineering</div>
+              <div class="skill-pills">
+                <span class="skill-pill">Docker</span>
+                <span class="skill-pill">Nginx</span>
+                <span class="skill-pill">pytest</span>
+                <span class="skill-pill">Swagger / OpenAPI</span>
+                <span class="skill-pill">JWT / RBAC</span>
+                <span class="skill-pill">WebSockets</span>
+                <span class="skill-pill">SOLID &amp; Layered Architecture</span>
+                <span class="skill-pill">Repository / Unit of Work</span>
+                <span class="skill-pill">Git</span>
               </div>
             </div>
           </div>
@@ -643,74 +981,104 @@
     </section>
 
     <!-- PROJECTS -->
-    <section class="section reveal" id="projects">
+    <section class="section" id="projects">
       <div class="container">
-        <div class="section-label">SYSTEMS &amp; DEPLOYMENTS</div>
-        <h2 class="section-title">Projects</h2>
-        
+        <div class="section-header">
+          <h2 class="section-title">Project Experience</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
         <div class="projects-grid">
 
-          <!-- PROJECT 1: EASY COPY -->
-          <div class="panel project-featured">
+          <!-- PROJECT 1: CAMPUSHUB API (FEATURED) -->
+          <article class="panel project-featured">
+            <div class="project-header">
+              <h3 class="project-title">CampusHub API</h3>
+              <div class="project-date">Jul 2026 – Dec 2026</div>
+            </div>
+            <div class="project-subtitle">Backend lead &amp; AI integration</div>
+
+            <ul class="project-list-grid">
+              <li>
+                <strong>RESTful APIs &amp; Security:</strong> Versioned DRF APIs (<code class="inline-code">v1</code>) with SimpleJWT custom claims, token blacklisting, student/faculty/admin RBAC, and Swagger/OpenAPI docs.
+              </li>
+              <li>
+                <strong>Database &amp; Real-Time:</strong> PostgreSQL workflows, prerequisite checks, 4.0 GPA recalculation signals, and WebSocket course chat via Django Channels, Daphne, and Redis.
+              </li>
+              <li>
+                <strong>AI &amp; RAG Integration:</strong> Academic advisor chatbot and essay auto-grader using Gemini API, LangChain structured outputs, <code class="inline-code">pypdf</code>, local <code class="inline-code">all-MiniLM-L6-v2</code> embeddings, and <code class="inline-code">pgvector</code>.
+              </li>
+              <li>
+                <strong>Automated Testing:</strong> 607 passing <code class="inline-code">pytest</code> unit and integration tests covering core API workflows, permissions, and mocked AI pipelines.
+              </li>
+            </ul>
+
+            <div class="tech-badges">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Django 6</span>
+              <span class="tech-badge">DRF</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">Django Channels</span>
+              <span class="tech-badge">pgvector</span>
+              <span class="tech-badge">pytest</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/ahmed151515/CampusHup_API" class="button button-primary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: EASY COPY -->
+          <article class="panel">
             <div class="project-header">
               <h3 class="project-title">Easy Copy</h3>
               <div class="project-date">Aug 2026</div>
             </div>
             <div class="project-subtitle">Temporary cross-device file and note transfer platform</div>
-            
+
             <ul class="project-list">
               <li>
-                <strong>System Design:</strong> Designed a temporary cross-device transfer platform with password-protected sessions, configurable 15, 30, or 60-minute lifetimes, and per-session limits of 100MB storage and 3 notes.
+                <strong>System Design &amp; Auth:</strong> Account-free sessions (15/30/60-min TTL, 100MB &amp; 3-note limits) with bcrypt hashing and JWT validation on Deno Edge Functions.
               </li>
               <li>
-                <strong>Authentication:</strong> Implemented account-free session authorization using bcrypt-hashed passwords and server-side validation across Deno Edge Functions.
+                <strong>Backend &amp; Storage:</strong> Session-scoped REST APIs over PostgreSQL and Supabase Storage with signed file transfers and upload progress.
               </li>
               <li>
-                <strong>Backend Development:</strong> Built session-scoped file and note workflows using PostgreSQL and Supabase Storage, including signed file transfers, upload progress, and resource limits.
-              </li>
-              <li>
-                <strong>Background Jobs:</strong> Implemented a cron-based cleanup job running every 30 minutes, processing up to 50 expired sessions per run to remove associated files, notes, and session records.
+                <strong>Background Jobs:</strong> 30-minute cron cleanup removing up to 50 expired sessions and their stored files and records per run.
               </li>
             </ul>
 
             <div class="tech-badges">
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Supabase</span>
               <span class="tech-badge">Vue 3</span>
               <span class="tech-badge">TypeScript</span>
-              <span class="tech-badge">Vite</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Deno Edge Functions</span>
-              <span class="tech-badge">Supabase Storage</span>
             </div>
 
             <div class="project-actions">
               <a href="https://easy-copy.pages.dev/" class="button button-primary" target="_blank" rel="noopener noreferrer">Live Platform</a>
               <a href="https://github.com/ahmed151515/easy_copy" class="button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
             </div>
-          </div>
+          </article>
 
-          <!-- PROJECT 2: SOCIAL MEDIA APP -->
-          <div class="panel">
+          <!-- PROJECT 3: SOCIAL MEDIA APP -->
+          <article class="panel">
             <div class="project-header">
               <h3 class="project-title">Social Media App</h3>
               <div class="project-date">Oct 2025</div>
             </div>
             <div class="project-subtitle">Community platform with posts, threaded discussions, and user interactions</div>
-            
+
             <ul class="project-list">
               <li>
-                <strong>ASP.NET Core MVC:</strong> Built a layered social platform using ASP.NET Core 8.0 MVC, EF Core, and the Repository and Unit of Work patterns to separate business logic from data access.
+                <strong>Layered Architecture:</strong> Built across <code class="inline-code">Core</code>, <code class="inline-code">Data</code>, <code class="inline-code">Services</code>, and <code class="inline-code">Web</code> with ASP.NET Core 8.0 MVC and Repository/Unit of Work patterns.
               </li>
               <li>
-                <strong>Asynchronous Programming:</strong> Implemented asynchronous request handling and server-side pagination for posts and comments to avoid loading full result sets into memory.
+                <strong>Database &amp; Async:</strong> SQL Server access via EF Core and LINQ using async operations and server-side pagination for posts and comments.
               </li>
               <li>
-                <strong>MVC Architecture:</strong> Structured controllers, views, and models with structured JSON responses where needed, creating a clear boundary between backend logic and frontend clients.
-              </li>
-              <li>
-                <strong>Database Design:</strong> Built database operations with EF Core and SQL Server, including entity relationships, querying, persistence, and LINQ-based data access.
-              </li>
-              <li>
-                <strong>Authentication:</strong> Implemented user authentication and session-based access control for posts and threaded discussions.
+                <strong>Auth &amp; Access Control:</strong> ASP.NET Core Identity authentication and session-based authorization for communities and discussions.
               </li>
             </ul>
 
@@ -720,165 +1088,231 @@
               <span class="tech-badge">SQL Server</span>
               <span class="tech-badge">EF Core</span>
               <span class="tech-badge">LINQ</span>
+              <span class="tech-badge">ASP.NET Core Identity</span>
             </div>
 
             <div class="project-actions">
               <a href="https://github.com/ahmed151515/Social_Media_App" class="button button-primary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
             </div>
-          </div>
-
-          <!-- PROJECT 3: ILOVETEXT -->
-          <div class="panel">
-            <div class="project-header">
-              <h3 class="project-title">iLoveText</h3>
-              <div class="project-date">Dec 2024</div>
-            </div>
-            <div class="project-subtitle">AI-powered text processing web application with NLP capabilities</div>
-            
-            <ul class="project-list">
-              <li>
-                <strong>Application Architecture:</strong> Designed the full application architecture from scratch, separating input handling, API integration, and output rendering into distinct layers.
-              </li>
-              <li>
-                <strong>API Integration:</strong> Integrated the Hugging Face Inference API to apply NLP models for summarization and translation on user-submitted text, with automatic language detection and content moderation.
-              </li>
-              <li>
-                <strong>Backend Development:</strong> Built a Flask backend handling text chunking for long inputs, a translation pipeline, and structured error handling for API and content issues.
-              </li>
-            </ul>
-
-            <div class="tech-badges">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Flask</span>
-              <span class="tech-badge">Hugging Face API</span>
-              <span class="tech-badge">REST API</span>
-              <span class="tech-badge">HTML/CSS</span>
-            </div>
-
-            <div class="project-actions">
-              <a href="https://github.com/ahmed151515/IloveText" class="button button-primary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-            </div>
-          </div>
+          </article>
 
         </div>
       </div>
     </section>
 
     <!-- CREDENTIALS -->
-    <section class="section reveal" id="credentials">
+    <section class="section" id="credentials">
       <div class="container">
-        <div class="section-label">EDUCATION &amp; CERTIFICATIONS</div>
-        <h2 class="section-title">Credentials</h2>
+        <div class="section-header">
+          <h2 class="section-title">Credentials</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
         <div class="grid-2">
-          
           <div class="panel">
-            <div class="skill-category">
-              <div class="skill-label">Degree</div>
-              <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink);">Bachelor's in Computer Science</div>
+            <div class="credential-row">
+              <div class="skill-label">Education</div>
+              <div class="credential-heading">Bachelor's in Computer Science</div>
+              <div class="text-muted">CHI · 2022 – 2026</div>
             </div>
-            <div class="skill-category">
-              <div class="skill-label">Institution</div>
-              <div class="text-muted">CHI</div>
-            </div>
-            <div class="skill-category">
-              <div class="skill-label">Duration</div>
-              <div class="text-muted">2022 to 2026</div>
-            </div>
-            <div class="skill-category">
+            <div class="credential-row">
               <div class="skill-label">Academic Performance</div>
               <div class="text-muted"><strong style="color: var(--ink);">CGPA: 3.23</strong> / 4.0</div>
             </div>
           </div>
-          
+
           <div class="panel">
-            <div class="skill-category">
+            <div class="credential-row">
               <div class="skill-label">Certification</div>
-              <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink);">ALX Software Engineering Program</div>
+              <div class="credential-heading">ALX Software Engineering Program</div>
+              <div class="text-muted">ALX Africa · 2024</div>
             </div>
-            <div class="skill-category">
-              <div class="skill-label">Provider &amp; Year</div>
-              <div class="text-muted">ALX Africa (2024)</div>
+            <div class="credential-row">
+              <div class="skill-label">Backend &amp; Infrastructure</div>
+              <div class="text-muted">12-month intensive curriculum; configured Nginx and HAProxy load balancing and firewall rules across Linux web servers.</div>
             </div>
-            <div class="skill-category">
-              <div class="skill-label">Focus Areas</div>
-              <div class="text-muted">Foundations of system engineering, low-level algorithms, data structures, and team collaboration.</div>
-            </div>
-            <div style="margin-top: 1.5rem;">
+            <div style="margin-top: auto; padding-top: var(--space-5);">
               <a href="https://savanna.alxafrica.com/certificates/2syEfHe9Xm" class="button button-primary" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section reveal" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section-label">CONTACT &amp; DIRECT CHANNELS</div>
-        <h2 class="section-title">Let's Talk</h2>
+        <div class="section-header">
+          <h2 class="section-title">Let's Talk</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+        </div>
+
         <div class="panel">
-          <p style="font-size: 1.25rem; max-width: 62ch; margin-bottom: 2rem; color: var(--ink);">
-            If you need a junior backend engineer who thinks about architecture, performance, relational data integrity, and maintainability: I am ready to contribute.
+          <p style="font-size: 1.2rem; max-width: 60ch; margin-bottom: var(--space-6); color: var(--ink);">
+            Open to backend engineering roles and freelance API work. Reach out directly:
           </p>
           <div class="cta-row">
             <a class="button button-primary" href="mailto:ahmed.arafa.engineer15@gmail.com">Email Me</a>
-            <a class="button" href="tel:+201153350972">+20 115 335 0972</a>
+            <button class="button" id="copy-email-btn" type="button" data-email="ahmed.arafa.engineer15@gmail.com">Copy Email</button>
+            <a class="button" href="tel:+201153350972">Call +20 115 335 0972</a>
             <a class="button" href="https://github.com/ahmed151515" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a class="button" href="https://www.linkedin.com/in/ahmedarafa1515/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a class="button" href="https://drive.google.com/file/d/1q27BVYObnpJeg8gj238diaIrrPWbIl3h/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+            <a class="button" href="https://drive.google.com/file/d/1uLyjK5xN3PhSVgB36IC-3InQ2wvy3nf3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download CV</a>
           </div>
+          <span class="sr-only" id="copy-status" aria-live="polite"></span>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <code>$ connection closed: backend systems, clean architecture, practical scale.</code>
+    <div class="container footer-inner">
+      <code>$ status: 200 OK</code>
+      <span>Ahmed Arafa</span>
     </div>
   </footer>
 
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
   <script>
     (() => {
       const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      // Initialize Lenis Smooth Scroll
-      let lenis;
-      try {
-        lenis = new Lenis({
-          duration: 1.2,
-          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-          direction: 'vertical',
-          gestureDirection: 'vertical',
-          smooth: true,
-        });
-
-        function raf(time) {
-          lenis.raf(time);
-          requestAnimationFrame(raf);
-        }
-        requestAnimationFrame(raf);
-      } catch (e) {
-        console.warn("Lenis initialization skipped:", e);
-      }
-
       const isMobile = window.innerWidth < 768;
 
-      if (!prefersReducedMotion && !isMobile) {
-        const canvas = document.getElementById("bg-canvas");
+      // Mobile nav drawer
+      const navToggle = document.getElementById("nav-toggle");
+      const navMenu = document.getElementById("nav-menu");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const closeNavMenu = () => {
+        if (!navToggle || !navMenu) return;
+        navMenu.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.textContent = "Menu";
+      };
+
+      if (navToggle && navMenu) {
+        navToggle.addEventListener("click", () => {
+          const isOpen = navMenu.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+          navToggle.textContent = isOpen ? "Close" : "Menu";
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", closeNavMenu);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
+            closeNavMenu();
+            navToggle.focus();
+          }
+        });
+      }
+
+      // Portrait load fallback
+      const heroPhoto = document.getElementById("hero-photo");
+      const heroPortrait = document.getElementById("hero-portrait");
+      if (heroPhoto && heroPortrait) {
+        heroPhoto.addEventListener("error", () => {
+          heroPortrait.classList.add("is-fallback");
+        });
+      }
+
+      // Copy email micro-interaction
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      const copyStatus = document.getElementById("copy-status");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", async () => {
+          const email = copyEmailBtn.dataset.email || "";
+          try {
+            await navigator.clipboard.writeText(email);
+            copyEmailBtn.textContent = "Email Copied";
+            copyEmailBtn.classList.add("button-success");
+            if (copyStatus) copyStatus.textContent = "Email address copied to clipboard.";
+            window.setTimeout(() => {
+              copyEmailBtn.textContent = "Copy Email";
+              copyEmailBtn.classList.remove("button-success");
+              if (copyStatus) copyStatus.textContent = "";
+            }, 2200);
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        });
+      }
+
+      // Initialize Lenis Smooth Scroll (disabled on reduced motion)
+      let lenis;
+      if (!prefersReducedMotion && typeof Lenis !== "undefined") {
+        try {
+          lenis = new Lenis({
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: "vertical",
+            gestureDirection: "vertical",
+            smooth: true
+          });
+
+          function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+          }
+          requestAnimationFrame(raf);
+        } catch (e) {
+          console.warn("Lenis initialization skipped:", e);
+        }
+      }
+
+      // Scroll progress bar & active nav link + background fade
+      const sections = document.querySelectorAll("section[id]");
+      const progressEl = document.getElementById("scroll-progress");
+      const canvas = document.getElementById("bg-canvas");
+
+      const updateScrollUI = () => {
+        const scrollY = window.scrollY;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (progressEl && maxScroll > 0) {
+          const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+          progressEl.style.transform = `scaleX(${ratio})`;
+        }
+
+        let current = "";
+        sections.forEach((section) => {
+          if (scrollY >= section.offsetTop - 160) {
+            current = section.getAttribute("id");
+          }
+        });
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+        });
+
+        if (canvas && !prefersReducedMotion && !isMobile) {
+          const heroHeight = window.innerHeight;
+          const fadeStart = heroHeight * 0.35;
+          const fadeEnd = heroHeight * 0.85;
+          const opacity = scrollY < fadeStart
+            ? 1
+            : scrollY > fadeEnd
+              ? 0.16
+              : 1 - ((scrollY - fadeStart) / (fadeEnd - fadeStart)) * 0.84;
+          canvas.style.opacity = opacity.toFixed(2);
+        }
+      };
+
+      window.addEventListener("scroll", updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      // Background animation (desktop + motion enabled only)
+      if (!prefersReducedMotion && !isMobile && canvas) {
         let useWebGL = false;
         try {
-          const testCanvas = document.createElement('canvas');
-          useWebGL = !!(window.WebGLRenderingContext && (testCanvas.getContext('webgl') || testCanvas.getContext('experimental-webgl')));
-        } catch(e) {}
+          const testCanvas = document.createElement("canvas");
+          useWebGL = !!(window.WebGLRenderingContext && (testCanvas.getContext("webgl") || testCanvas.getContext("experimental-webgl")));
+        } catch (e) {}
 
-        if (useWebGL && typeof THREE !== 'undefined') {
-          // WebGL Particle Network Background
+        if (useWebGL && typeof THREE !== "undefined") {
           const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
           renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
           let width = window.innerWidth;
@@ -889,58 +1323,57 @@
           const camera = new THREE.PerspectiveCamera(60, width / height, 1, 2000);
           camera.position.z = 800;
 
-          const particleCount = 250;
+          const particleCount = 180;
           const particlesGeometry = new THREE.BufferGeometry();
           const particlePositions = new Float32Array(particleCount * 3);
           const particleVelocities = [];
 
           for (let i = 0; i < particleCount; i++) {
-            particlePositions[i * 3] = (Math.random() - 0.5) * 2000;
-            particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 2000;
-            particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 1000;
+            particlePositions[i * 3] = (Math.random() - 0.5) * 1900;
+            particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 1900;
+            particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 900;
             particleVelocities.push({
-              x: (Math.random() - 0.5) * 0.5,
-              y: (Math.random() - 0.5) * 0.5,
-              z: (Math.random() - 0.5) * 0.5
+              x: (Math.random() - 0.5) * 0.45,
+              y: (Math.random() - 0.5) * 0.45,
+              z: (Math.random() - 0.5) * 0.45
             });
           }
-          particlesGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-          
+          particlesGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3));
+
           const pMaterial = new THREE.PointsMaterial({
-            color: 0xff003c, // Cyber Warning Red
-            size: 4,
+            color: 0xff1e42,
+            size: 3.5,
             transparent: true,
-            opacity: 0.8,
+            opacity: 0.78,
             sizeAttenuation: true
           });
+          scene.add(new THREE.Points(particlesGeometry, pMaterial));
 
-          const particles = new THREE.Points(particlesGeometry, pMaterial);
-          scene.add(particles);
+          // Pre-allocated buffer for line segments (zero per-frame GC allocation)
+          const maxLines = (particleCount * (particleCount - 1)) / 2;
+          const lineBuffer = new Float32Array(maxLines * 6);
+          const linesGeometry = new THREE.BufferGeometry();
+          linesGeometry.setAttribute("position", new THREE.BufferAttribute(lineBuffer, 3));
+          linesGeometry.setDrawRange(0, 0);
 
           const linesMaterial = new THREE.LineBasicMaterial({
-            color: 0x333333, // Pure dark grey lines
+            color: 0x383838,
             transparent: true,
-            opacity: 0.4
+            opacity: 0.45
           });
-          const linesMesh = new THREE.LineSegments(new THREE.BufferGeometry(), linesMaterial);
+          const linesMesh = new THREE.LineSegments(linesGeometry, linesMaterial);
           scene.add(linesMesh);
 
           const mouse = new THREE.Vector2(-9999, -9999);
           const targetMouse = new THREE.Vector2(-9999, -9999);
-          
-          window.addEventListener('mousemove', (e) => {
+
+          window.addEventListener("mousemove", (e) => {
             targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
             targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
           }, { passive: true });
 
           window.addEventListener("scroll", () => {
-            const heroHeight = window.innerHeight;
-            const scrollY = window.scrollY;
-            const fadeStart = heroHeight * 0.4;
-            const fadeEnd = heroHeight * 0.9;
-            let opacity = scrollY < fadeStart ? 1 : scrollY > fadeEnd ? 0.18 : 1 - ((scrollY - fadeStart) / (fadeEnd - fadeStart)) * 0.82;
-            canvas.style.opacity = opacity;
-            camera.position.y = -(scrollY * 0.4);
+            camera.position.y = -(window.scrollY * 0.35);
           }, { passive: true });
 
           window.addEventListener("resize", () => {
@@ -953,7 +1386,8 @@
 
           const raycaster = new THREE.Raycaster();
           const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
-          
+          const mouse3D = new THREE.Vector3();
+
           function animate() {
             requestAnimationFrame(animate);
 
@@ -961,32 +1395,27 @@
             mouse.y += (targetMouse.y - mouse.y) * 0.1;
 
             raycaster.setFromCamera(mouse, camera);
-            const mouse3D = new THREE.Vector3();
             raycaster.ray.intersectPlane(plane, mouse3D);
 
             const positions = particlesGeometry.attributes.position.array;
-            let linePositions = [];
+            let vertexIndex = 0;
 
             for (let i = 0; i < particleCount; i++) {
-              let px = positions[i * 3];
-              let py = positions[i * 3 + 1];
-              let pz = positions[i * 3 + 2];
-              
-              px += particleVelocities[i].x;
-              py += particleVelocities[i].y;
-              pz += particleVelocities[i].z;
+              let px = positions[i * 3] + particleVelocities[i].x;
+              let py = positions[i * 3 + 1] + particleVelocities[i].y;
+              let pz = positions[i * 3 + 2] + particleVelocities[i].z;
 
-              if (px > 1000) px = -1000; else if (px < -1000) px = 1000;
-              if (py > 1000) py = -1000; else if (py < -1000) py = 1000;
-              if (pz > 500) pz = -500; else if (pz < -500) pz = 500;
+              if (px > 950) px = -950; else if (px < -950) px = 950;
+              if (py > 950) py = -950; else if (py < -950) py = 950;
+              if (pz > 450) pz = -450; else if (pz < -450) pz = 450;
 
               const dx = px - mouse3D.x;
               const dy = py - mouse3D.y;
-              const dist = Math.sqrt(dx*dx + dy*dy);
-              if (dist < 250) {
-                const force = (250 - dist) / 250;
-                px += dx / dist * force * 8;
-                py += dy / dist * force * 8;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 0.001 && dist < 240) {
+                const force = (240 - dist) / 240;
+                px += (dx / dist) * force * 7;
+                py += (dy / dist) * force * 7;
               }
 
               positions[i * 3] = px;
@@ -997,24 +1426,32 @@
                 const px2 = positions[j * 3];
                 const py2 = positions[j * 3 + 1];
                 const pz2 = positions[j * 3 + 2];
-                const d = Math.sqrt(Math.pow(px-px2,2) + Math.pow(py-py2,2) + Math.pow(pz-pz2,2));
-                if (d < 160) {
-                  linePositions.push(px, py, pz, px2, py2, pz2);
+                const dx2 = px - px2;
+                const dy2 = py - py2;
+                const dz2 = pz - pz2;
+                if (dx2 * dx2 + dy2 * dy2 + dz2 * dz2 < 25600) {
+                  lineBuffer[vertexIndex++] = px;
+                  lineBuffer[vertexIndex++] = py;
+                  lineBuffer[vertexIndex++] = pz;
+                  lineBuffer[vertexIndex++] = px2;
+                  lineBuffer[vertexIndex++] = py2;
+                  lineBuffer[vertexIndex++] = pz2;
                 }
               }
             }
+
             particlesGeometry.attributes.position.needsUpdate = true;
-            linesMesh.geometry.dispose();
-            linesMesh.geometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3));
-            
-            scene.rotation.y += 0.001;
-            scene.rotation.x += 0.0005;
+            linesGeometry.attributes.position.needsUpdate = true;
+            linesGeometry.setDrawRange(0, vertexIndex / 3);
+
+            scene.rotation.y += 0.0008;
+            scene.rotation.x += 0.0004;
 
             renderer.render(scene, camera);
           }
           animate();
         } else {
-          // Fallback 2D Canvas
+          // 2D Canvas Fallback
           const ctx = canvas.getContext("2d");
           let width, height;
           const squareSize = 60;
@@ -1026,7 +1463,7 @@
               rowCol: Math.floor(Math.random() * (isHorizontal ? Math.ceil(height / squareSize) + 2 : Math.ceil(width / squareSize) + 2)),
               pos: Math.random() * (isHorizontal ? width : height),
               length: Math.random() * 120 + 80,
-              speed: (Math.random() * 1.2 + 0.4) * (Math.random() > 0.5 ? 1 : -1)
+              speed: (Math.random() * 1.1 + 0.4) * (Math.random() > 0.5 ? 1 : -1)
             };
           }
 
@@ -1035,7 +1472,7 @@
             height = canvas.height = window.innerHeight;
             horizontalBeams = [];
             verticalBeams = [];
-            const numBeams = Math.floor((width * height) / 28000);
+            const numBeams = Math.floor((width * height) / 30000);
             for (let i = 0; i < numBeams; i++) {
               horizontalBeams.push(createBeam(true));
               verticalBeams.push(createBeam(false));
@@ -1048,18 +1485,20 @@
             ctx.clearRect(0, 0, width, height);
 
             ctx.beginPath();
-            ctx.strokeStyle = "rgba(255, 0, 60, 0.05)";
+            ctx.strokeStyle = "rgba(255, 30, 66, 0.05)";
             ctx.lineWidth = 1;
             for (let x = 0; x <= width; x += squareSize) {
-              ctx.moveTo(x, 0); ctx.lineTo(x, height);
+              ctx.moveTo(x, 0);
+              ctx.lineTo(x, height);
             }
             for (let y = 0; y <= height; y += squareSize) {
-              ctx.moveTo(0, y); ctx.lineTo(width, y);
+              ctx.moveTo(0, y);
+              ctx.lineTo(width, y);
             }
             ctx.stroke();
 
             ctx.lineWidth = 1.5;
-            horizontalBeams.forEach(beam => {
+            horizontalBeams.forEach((beam) => {
               beam.pos += beam.speed;
               if (beam.speed > 0 && beam.pos > width) beam.pos = -beam.length;
               if (beam.speed < 0 && beam.pos < -beam.length) beam.pos = width;
@@ -1068,8 +1507,8 @@
               const headX = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailX - headX) < 1) return;
               const grad = ctx.createLinearGradient(tailX, y, headX, y);
-              grad.addColorStop(0, "rgba(255, 0, 60, 0)");
-              grad.addColorStop(1, "rgba(255, 0, 60, 0.75)");
+              grad.addColorStop(0, "rgba(255, 30, 66, 0)");
+              grad.addColorStop(1, "rgba(255, 30, 66, 0.7)");
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(tailX, y);
@@ -1077,7 +1516,7 @@
               ctx.stroke();
             });
 
-            verticalBeams.forEach(beam => {
+            verticalBeams.forEach((beam) => {
               beam.pos += beam.speed;
               if (beam.speed > 0 && beam.pos > height) beam.pos = -beam.length;
               if (beam.speed < 0 && beam.pos < -beam.length) beam.pos = height;
@@ -1086,12 +1525,12 @@
               const headY = beam.speed > 0 ? beam.pos + beam.length : beam.pos;
               if (Math.abs(tailY - headY) < 1) return;
               const grad = ctx.createLinearGradient(x, tailY, x, headY);
-              grad.addColorStop(0, "rgba(255, 0, 60, 0)");
-              grad.addColorStop(1, "rgba(255, 0, 60, 0.75)");
+              grad.addColorStop(0, "rgba(255, 30, 66, 0)");
+              grad.addColorStop(1, "rgba(255, 30, 66, 0.7)");
               ctx.beginPath();
               ctx.strokeStyle = grad;
               ctx.moveTo(x, tailY);
-              ctx.lineTo(headX, y);
+              ctx.lineTo(x, headY);
               ctx.stroke();
             });
 
@@ -1102,95 +1541,26 @@
           drawBg();
         }
 
-        // GSAP Animations
-        if (typeof gsap !== 'undefined') {
-          if (typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
-
-            if (lenis) {
-              lenis.on('scroll', ScrollTrigger.update);
-              gsap.ticker.add((time) => {
-                lenis.raf(time * 1000);
-              });
-              gsap.ticker.lagSmoothing(0);
-            }
-
-            // ScrollTrigger for Sections
-            gsap.utils.toArray(".section").forEach((section) => {
-              const title = section.querySelector(".section-title");
-              const label = section.querySelector(".section-label");
-              const panels = section.querySelectorAll(".panel");
-              
-              const secTl = gsap.timeline({
-                scrollTrigger: {
-                  trigger: section,
-                  start: "top 80%",
-                  toggleActions: "play none none reverse"
-                }
-              });
-
-              if (label) {
-                secTl.from(label, { opacity: 0, x: -20, duration: 0.6 });
-              }
-              if (title) {
-                secTl.from(title, { opacity: 0, y: 30, duration: 0.8, clipPath: "inset(0 0 100% 0)" }, "-=0.4");
-              }
-              if (panels && panels.length > 0) {
-                secTl.from(panels, { opacity: 0, y: 40, duration: 0.8, stagger: 0.15 }, "-=0.6");
-              }
-            });
-          }
-
-          // Hero Sequence
+        // Orchestrated hero entrance only (keeps below-the-fold sections visible by default)
+        if (typeof gsap !== "undefined") {
           const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-          
-          gsap.set(".hero-portrait", { clipPath: "inset(100% 0 0 0)" });
-          gsap.set(".hero-photo", { scale: 1.2 });
-          
-          tl.from(".site-header", { y: -20, opacity: 0, duration: 1 })
-            .from(".hero-title", { y: 40, opacity: 0, duration: 1, clipPath: "inset(0 0 100% 0)" }, "-=0.6")
-            .from(".hero-tagline", { opacity: 0, duration: 0.8 }, "-=0.8")
-            .from(".hero-bio", { y: 20, opacity: 0, duration: 0.8 }, "-=0.6")
-            .from(".badge-row .badge", { y: 15, opacity: 0, duration: 0.6, stagger: 0.1 }, "-=0.6")
-            .from(".cta-row .button", { y: 15, opacity: 0, duration: 0.6, stagger: 0.1 }, "-=0.4")
-            .to(".hero-portrait", { 
-              clipPath: "inset(0% 0 0 0)", 
-              duration: 1.2, 
-              ease: "expo.out" 
-            }, "-=1.2")
-            .to(".hero-photo", { scale: 1, duration: 1.2, ease: "expo.out" }, "-=1.2");
+          tl.from(".hero-role", { y: 12, opacity: 0, duration: 0.5 })
+            .from(".hero-title", { y: 28, opacity: 0, duration: 0.7 }, "-=0.35")
+            .from(".hero-tagline", { opacity: 0, duration: 0.5 }, "-=0.45")
+            .from(".hero-bio", { y: 16, opacity: 0, duration: 0.6 }, "-=0.4")
+            .from(".cta-row .button", { y: 10, opacity: 0, duration: 0.45, stagger: 0.08 }, "-=0.3")
+            .from(".hero-portrait-wrap", { y: 18, opacity: 0, duration: 0.8 }, "-=0.7");
         }
       }
-
-      // Active nav link highlighting
-      const sections = document.querySelectorAll("section[id]");
-      const navLinks = document.querySelectorAll(".nav-link");
-      
-      window.addEventListener("scroll", () => {
-        let current = "";
-        sections.forEach(section => {
-          const sectionTop = section.offsetTop;
-          if (window.scrollY >= sectionTop - 150) {
-            current = section.getAttribute("id");
-          }
-        });
-
-        navLinks.forEach(link => {
-          link.classList.remove("active");
-          if (link.getAttribute("href") === `#${current}`) {
-            link.classList.add("active");
-          }
-        });
-      }, { passive: true });
 
       // Typing animation
       const typingTarget = document.getElementById("typing-text");
       const typingPhrases = [
-        "Initializing backend systems...",
-        "Architecting ASP.NET Core & C# APIs...",
-        "Executing background processing jobs...",
-        "Designing relational database workflows...",
-        "Implementing session authorization..."
+        "Building Django & ASP.NET Core APIs.",
+        "Shipping real-time WebSocket workflows.",
+        "Integrating RAG & Gemini AI pipelines.",
+        "Designing JWT & RBAC security layers.",
+        "Verifying systems with 607 pytest tests."
       ];
       let phraseIndex = 0;
       let charIndex = 0;
@@ -1205,7 +1575,7 @@
           charIndex += 1;
           if (charIndex === currentPhrase.length) {
             deleting = true;
-            window.setTimeout(typeLoop, 2000);
+            window.setTimeout(typeLoop, 2200);
             return;
           }
         } else {
@@ -1214,17 +1584,20 @@
           if (charIndex === 0) {
             deleting = false;
             phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+            typingTarget.textContent = typingPhrases[phraseIndex].slice(0, 1);
+            charIndex = 1;
           }
         }
-        window.setTimeout(typeLoop, deleting ? 30 : 60);
+        window.setTimeout(typeLoop, deleting ? 28 : 52);
       };
 
       if (!prefersReducedMotion) {
         typeLoop();
       } else if (typingTarget) {
-        typingTarget.textContent = "Backend Systems Engineer.";
+        typingTarget.textContent = "Backend Engineer — Python (Django/DRF) & C# (ASP.NET Core).";
       }
     })();
   </script>
 </body>
+
 </html>
