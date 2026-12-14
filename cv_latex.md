@@ -36,8 +36,8 @@
 \newcommand{\resumeSubheading}[4]{
     \item
     \begin{tabularx}{\textwidth}{X r}
-        \textbf{#1} & \footnotesize #2 \\
-        \footnotesize #3 & \footnotesize #4 \\
+        \textbf{#1} & \small #2 \\
+        \small #3 & \small #4 \\
     \end{tabularx}
     \vspace{-2mm}
 }
@@ -45,14 +45,14 @@
 \newcommand{\resumeProject}[4]{
     \vspace{0.3mm}\item
     \begin{tabularx}{\textwidth}{X r}
-        \textbf{#1} & \footnotesize #3 \\
-        \footnotesize #2 & \footnotesize #4 \\
+        \textbf{#1} & \small #3 \\
+        \small #2 & \small #4 \\
     \end{tabularx}
     \vspace{-1mm}
 }
 
 \newcommand{\resumeSubHeadingListStart}{
-    \begin{itemize}[leftmargin=0pt, label={}, topsep=1pt, itemsep=6pt, parsep=0pt]
+    \begin{itemize}[leftmargin=0pt, label={}, topsep=1pt, itemsep=5pt, parsep=0pt]
 }
 
 \newcommand{\resumeSubHeadingListEnd}{
@@ -66,7 +66,6 @@
         itemsep=0mm,
         label=--
     ]
-    \small
 }
 
 \newcommand{\resumeItemListEnd}{
@@ -97,9 +96,7 @@ Portfolio: \href{https://ahmedarafa.pages.dev/}{ahmedarafa.pages.dev}
 %----------SUMMARY----------
 \section{Summary}
 
-\small{
 Backend Engineer with a Computer Science degree and hands-on experience building RESTful APIs, real-time WebSockets, relational database workflows, authentication (JWT/RBAC), and AI-integrated services in Python (Django/DRF) and C\# (ASP.NET Core). Focused on clean layered architecture, SOLID principles, and automated testing for production backend teams.
-}
 
 \vspace{-1mm}
 
@@ -107,16 +104,14 @@ Backend Engineer with a Computer Science degree and hands-on experience building
 \section{Technical Skills}
 
 \begin{itemize}[leftmargin=0.05in, label={}]
-\small{
 \item{
     \textbf{Languages:} C\#, Python, SQL, JavaScript, TypeScript
     \\
     \textbf{Backend \& Frameworks:} Django, Django REST Framework (DRF), Django Channels, ASP.NET Core, ASP.NET Core MVC, .NET, Entity Framework Core (EF Core), LINQ, Deno Edge Functions
     \\
-    \textbf{Databases \& Cloud:} PostgreSQL, SQL Server, Redis, Supabase (Storage \& pgvector), Cloudflare Pages
+    \textbf{Databases \& Cloud:} PostgreSQL, SQL Server, Redis, Supabase, Cloudflare Pages
     \\
-    \textbf{Tools \& Engineering:} Docker, Git, GitHub, Nginx, HAProxy, Postman, Swagger/OpenAPI, pytest, RESTful APIs, JSON Web Token (JWT), Role-Based Access Control (RBAC), WebSockets, Background Jobs, OOP, SOLID Principles, Repository/Unit of Work Patterns, Layered Architecture, LangChain, Gemini API
-}
+    \textbf{Tools \& Engineering:} Docker, Git, GitHub, Nginx, HAProxy, Postman, Swagger/OpenAPI, pytest, RESTful APIs, JSON Web Token (JWT), Role-Based Access Control (RBAC), WebSockets, Background Jobs, OOP, SOLID Principles, Repository/Unit of Work Patterns, Layered Architecture, Gemini API
 }
 \end{itemize}
 
@@ -130,21 +125,21 @@ Backend Engineer with a Computer Science degree and hands-on experience building
 %----------CAMPUSHUB API----------
 \resumeProject
 {CampusHub API}
-{Graduation Project -- Backend lead \& AI integration for a 7-contributor university platform}
-{Jul 2026 -- Dec 2026}
+{University academic, real-time messaging \& AI platform}
+{Jul 2026}
 {\href{https://github.com/ahmed151515/CampusHup_API}{github.com/ahmed151515/CampusHup\_API}}
 
 \resumeItemListStart
 
-\item \textbf{RESTful APIs \& Security:} Built versioned Django REST Framework (DRF) APIs (\texttt{v1}) with SimpleJWT custom claims, token blacklisting, and Role-Based Access Control (RBAC) for students, faculty, and admins, documented via Swagger/OpenAPI
+\item \textbf{API \& Auth:} Built a versioned DRF REST API with multi-role RBAC (student, faculty, admin) and JWT refresh-token blacklisting
 
-\item \textbf{Database Design \& Real-Time:} Designed PostgreSQL relational workflows, prerequisite eligibility checks, 4.0 GPA recalculation signals, and real-time WebSocket course chat using Django Channels, Daphne, and Redis
+\item \textbf{Academic Workflows:} Designed PostgreSQL workflows enforcing course prerequisite validation and automatic 4.0 GPA recalculation
 
-\item \textbf{AI \& RAG Integration:} Built an academic advisor chatbot and essay auto-grader using Gemini API, LangChain structured outputs, \texttt{pypdf} chunking, local \texttt{all-MiniLM-L6-v2} embeddings, and Supabase \texttt{pgvector}
+\item \textbf{Real-Time Chat:} Implemented live course messaging over WebSockets using Django Channels and Redis pub/sub
 
-\item \textbf{Automated Testing:} Wrote and verified 607 passing \texttt{pytest} unit and integration tests covering core API workflows, permissions, and mocked AI pipelines
+\item \textbf{AI Integration:} Integrated the AI academic advisor and essay-grading service into the backend, dynamically injecting live student context (enrolled courses, grades, and academic history) from PostgreSQL into each request
 
-\item \textbf{Tech Stack:} Python, Django 6, DRF, PostgreSQL, Redis, Django Channels, Supabase (pgvector), Gemini API, pytest
+\item \textbf{Tech Stack:} Python, Django, DRF, PostgreSQL, Redis, Django Channels, Supabase, Gemini API, pytest
 
 \resumeItemListEnd
 
@@ -157,13 +152,13 @@ Backend Engineer with a Computer Science degree and hands-on experience building
 
 \resumeItemListStart
 
-\item \textbf{System Design \& Authentication:} Designed and deployed an account-free transfer platform on Cloudflare Pages and Supabase with password-protected sessions (15/30/60-min TTL, 100MB \& 3-note limits), bcrypt hashing, and JWT validation across Deno Edge Functions
+\item \textbf{Session Auth \& Security:} Built account-free, password-protected sessions (15/30/60-min TTL) using bcrypt hashing and JWT validation across Deno Edge Functions
 
-\item \textbf{Backend \& Storage:} Built session-scoped file and note RESTful APIs using PostgreSQL and Supabase Storage, supporting signed file transfers, upload progress, and resource limits
+\item \textbf{File \& Note APIs:} Built session-scoped REST APIs on PostgreSQL and Supabase Storage with signed file transfers and 100MB / 3-note quota enforcement
 
-\item \textbf{Background Jobs:} Implemented a cron-based background job running every 30 minutes, removing up to 50 expired sessions alongside their stored files, notes, and database records per run
+\item \textbf{Automated Cleanup:} Implemented a 30-minute cron job purging up to 50 expired sessions per run along with their stored files, notes, and DB records
 
-\item \textbf{Tech Stack:} PostgreSQL, Deno Edge Functions, Supabase, Vue 3, TypeScript, Vite, Cloudflare Pages
+\item \textbf{Tech Stack:} PostgreSQL, Deno Edge Functions, Supabase, Vue 3, TypeScript, Cloudflare Pages
 
 \resumeItemListEnd
 
@@ -176,11 +171,11 @@ Backend Engineer with a Computer Science degree and hands-on experience building
 
 \resumeItemListStart
 
-\item \textbf{ASP.NET Core MVC \& Architecture:} Built a layered social platform (\texttt{Core}, \texttt{Data}, \texttt{Services}, \texttt{Web}) using ASP.NET Core 8.0 MVC, C\#, EF Core, and Repository/Unit of Work patterns to separate business logic from data access
+\item \textbf{Layered Architecture:} Built a 4-layer ASP.NET Core 8.0 MVC platform (Core, Data, Services, Web) using Repository and Unit of Work patterns to decouple business logic from data access
 
-\item \textbf{Database \& Async:} Implemented SQL Server data access with EF Core and LINQ, using asynchronous programming and server-side pagination for posts and threaded comments
+\item \textbf{Data Access \& Pagination:} Engineered async SQL Server queries with EF Core and LINQ, adding server-side pagination for posts and threaded comments
 
-\item \textbf{Authentication \& Authorization:} Implemented ASP.NET Core Identity authentication and session-based access control for communities, posts, and discussions
+\item \textbf{Auth \& Access Control:} Configured ASP.NET Core Identity authentication and session-based authorization across communities, posts, and discussions
 
 \item \textbf{Tech Stack:} ASP.NET Core 8.0, C\#, SQL Server, EF Core, LINQ, ASP.NET Core Identity
 

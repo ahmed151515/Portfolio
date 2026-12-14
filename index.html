@@ -699,16 +699,6 @@
       gap: var(--space-8);
     }
 
-    @media (min-width: 900px) {
-      .projects-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .project-featured {
-        grid-column: 1 / -1;
-      }
-    }
-
     .project-header {
       display: flex;
       justify-content: space-between;
@@ -1053,46 +1043,7 @@
 
         <div class="projects-grid">
 
-          <!-- PROJECT 1: CAMPUSHUB API (FEATURED) -->
-          <article class="panel project-featured">
-            <div class="project-header">
-              <h3 class="project-title">CampusHub API</h3>
-              <div class="project-date">Jul 2026 – Dec 2026</div>
-            </div>
-            <div class="project-subtitle">Backend lead &amp; AI integration</div>
-
-            <ul class="project-list-grid">
-              <li>
-                <strong>RESTful APIs &amp; Security:</strong> Versioned DRF APIs (<code class="inline-code">v1</code>) with SimpleJWT custom claims, token blacklisting, student/faculty/admin RBAC, and Swagger/OpenAPI docs.
-              </li>
-              <li>
-                <strong>Database &amp; Real-Time:</strong> PostgreSQL workflows, prerequisite checks, 4.0 GPA recalculation signals, and WebSocket course chat via Django Channels, Daphne, and Redis.
-              </li>
-              <li>
-                <strong>AI &amp; RAG Integration:</strong> Academic advisor chatbot and essay auto-grader using Gemini API, LangChain structured outputs, <code class="inline-code">pypdf</code>, local <code class="inline-code">all-MiniLM-L6-v2</code> embeddings, and <code class="inline-code">pgvector</code>.
-              </li>
-              <li>
-                <strong>Automated Testing:</strong> 607 passing <code class="inline-code">pytest</code> unit and integration tests covering core API workflows, permissions, and mocked AI pipelines.
-              </li>
-            </ul>
-
-            <div class="tech-badges">
-              <span class="tech-badge">Python</span>
-              <span class="tech-badge">Django 6</span>
-              <span class="tech-badge">DRF</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Redis</span>
-              <span class="tech-badge">Django Channels</span>
-              <span class="tech-badge">pgvector</span>
-              <span class="tech-badge">pytest</span>
-            </div>
-
-            <div class="project-actions">
-              <a href="https://github.com/ahmed151515/CampusHup_API" class="button button-primary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-            </div>
-          </article>
-
-          <!-- PROJECT 2: EASY COPY -->
+          <!-- PROJECT 1: EASY COPY -->
           <article class="panel">
             <div class="project-header">
               <h3 class="project-title">Easy Copy</h3>
@@ -1122,6 +1073,42 @@
             <div class="project-actions">
               <a href="https://easy-copy.pages.dev/" class="button button-primary" target="_blank" rel="noopener noreferrer">Live Platform</a>
               <a href="https://github.com/ahmed151515/easy_copy" class="button" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: CAMPUSHUB API -->
+          <article class="panel">
+            <div class="project-header">
+              <h3 class="project-title">CampusHub API</h3>
+              <div class="project-date">Jul 2026 – Dec 2026</div>
+            </div>
+            <div class="project-subtitle">Backend lead &amp; AI integration</div>
+
+            <ul class="project-list">
+              <li>
+                <strong>RESTful APIs &amp; Security:</strong> Versioned DRF APIs (<code class="inline-code">v1</code>) with SimpleJWT custom claims, token blacklisting, student/faculty/admin RBAC, and Swagger/OpenAPI docs.
+              </li>
+              <li>
+                <strong>Database &amp; Real-Time:</strong> PostgreSQL workflows, prerequisite checks, 4.0 GPA recalculation signals, and WebSocket course chat via Django Channels, Daphne, and Redis.
+              </li>
+              <li>
+                <strong>AI &amp; RAG Integration:</strong> Academic advisor chatbot and essay auto-grader using Gemini API, LangChain structured outputs, <code class="inline-code">pypdf</code>, local <code class="inline-code">all-MiniLM-L6-v2</code> embeddings, and <code class="inline-code">pgvector</code>.
+              </li>
+            </ul>
+
+            <div class="tech-badges">
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Django 6</span>
+              <span class="tech-badge">DRF</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">Django Channels</span>
+              <span class="tech-badge">pgvector</span>
+              <span class="tech-badge">pytest</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/ahmed151515/CampusHup_API" class="button button-primary" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
             </div>
           </article>
 
